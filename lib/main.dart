@@ -15,7 +15,14 @@ class MyApp extends StatelessWidget {
       title: '作り置きアプリ',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF789B80)),
+
+          appBarTheme: const AppBarTheme(
+          backgroundColor: Color(0xFF789B80),
+          foregroundColor: Colors.white,
+        ),
       ),
+      
+    
       home: const Homepage(),
     );
   }
