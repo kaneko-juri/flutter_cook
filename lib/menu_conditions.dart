@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_cook/menu_result.dart';
 
 class MenuConditions extends StatefulWidget {
   const MenuConditions({super.key});
@@ -156,7 +157,26 @@ class MenuConditionsState extends State<MenuConditions>{
 
           ElevatedButton(
             onPressed: (){
-              print('献立を作成します');
+              final currentBudget = budget;
+
+              if (currentBudget == null || currentBudget <= 0){
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('1円以上の予算を入力してください'),
+                    ),
+                );
+                return;
+              }
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => MenuResult(
+                    selectedDays: selectedDays,
+                    selectedPeople: selectedPeople,
+                    budget: budget!,
+                  ),
+                ),
+              );
             },
             child: const Text('献立を作成する'),
             ),
